@@ -275,6 +275,20 @@ body:has(#login:not([hidden])){background:linear-gradient(160deg,#fde68a 0%,#fbc
   .acc .newacc{background:rgba(20,27,23,.5)}
 }
 .acc button.editing .nm b::after{content:" ✎";color:var(--muted);font-size:18px}
+
+/* Потребителски отдели / цехове */
+.dept-box{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r);box-shadow:var(--shadow);padding:12px 14px;margin:0 0 16px}
+.dept-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.dept-head b{font:700 18px/1 var(--cond);color:var(--acc,var(--ink))}
+.dept-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.dchip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--rule);font:600 13px/1.2 var(--sans);color:var(--ink)}
+.dchip button{background:none;border:0;padding:0 2px;color:var(--no);font-weight:700;font-size:15px;line-height:1;cursor:pointer}
+.dchip button:hover{transform:scale(1.15)}
+.dept-add{display:flex;gap:8px;align-items:center}
+.dept-add input{flex:1;height:36px;min-width:0;padding:0 10px;background:var(--paper);border:1px solid var(--rule);border-radius:10px;font-size:14px}
+.dept-add input:focus{outline:none;border-color:var(--acc,var(--ink))}
+.dept-add .btn{height:36px;padding:0 14px;font-size:13px}
+.wk-field select{width:132px}
 </style>
 </head>
 <body>
@@ -343,9 +357,16 @@ body:has(#login:not([hidden])){background:linear-gradient(160deg,#fde68a 0%,#fbc
   <div id="monthView">
   <div class="stamp" id="mtot"></div>
 
-  <div class="legend">
-    <div><b>Смени</b> 1 първа · 2 втора · 3 нощна</div>
-    <div><b>Участък</b> M Montáže · L Lakovna · V Vstrikovna</div>
+  <div class="dept-box" id="deptBox">
+    <div class="dept-head">
+      <b>Участъци / Отдели</b>
+      <span class="muted" style="font-size:12px">1 първа · 2 втора · 3 нощна</span>
+    </div>
+    <div class="dept-chips" id="deptChips"></div>
+    <div class="dept-add">
+      <input type="text" id="newDeptInp" maxlength="30" placeholder="Добави отдел (напр. Headlamp housing)...">
+      <button type="button" class="btn primary" id="addDeptBtn">+ Добави</button>
+    </div>
   </div>
 
   <div id="weeks"></div>
@@ -461,7 +482,8 @@ body:has(#login:not([hidden])){background:linear-gradient(160deg,#fde68a 0%,#fbc
   var MON = ['ян','фев','мар','апр','май','юни','юли','авг','сеп','окт','ное','дек'];
   var DAYS = ['Пон','Вт','Ср','Чт','Пет','Съб','Нед'];
   var SHIFTS = [['', '–'], ['1', '1 първа'], ['2', '2 втора'], ['3', '3 нощна']];
-  var SECTIONS = [['', '–'], ['M', 'M'], ['L', 'L'], ['V', 'V']];
+  var DEFAULT_SECTIONS = ['M Montáže', 'L Lakovna', 'V Vstrikovna', 'Headlamp housing', 'Logistics'];
+  var SECTIONS = [['', '–']].concat(DEFAULT_SECTIONS.map(function (x) { return [x, x]; }));
   var MIN_VIEW = new Date(2026, 9, 1);
   var MAX_VIEW = new Date(2070, 11, 1);
   function clampView() {
@@ -476,10 +498,10 @@ body:has(#login:not([hidden])){background:linear-gradient(160deg,#fde68a 0%,#fbc
 
   var LANG = 'bg';
   try { LANG = localStorage.getItem('worktime_lang') || 'bg'; } catch (e) {}
-  var BG_ARR = { M: MONTHS, D: DAYS, MO: MON, SH: SHIFTS, SE: SECTIONS };
+  var BG_ARR = { M: MONTHS, D: DAYS, MO: MON, SH: SHIFTS };
   var LOC = {
-    cs: { M: ['Leden', 'Únor', 'Březen', 'Duben', 'Květen', 'Červen', 'Červenec', 'Srpen', 'Září', 'Říjen', 'Listopad', 'Prosinec'], D: ['Po', 'Út', 'St', 'Čt', 'Pá', 'So', 'Ne'], MO: ['led', 'úno', 'bře', 'dub', 'kvě', 'čvn', 'čvc', 'srp', 'zář', 'ří', 'lis', 'pro'], SH: [['', '–'], ['1', '1 první'], ['2', '2 druhá'], ['3', '3 noční']], SE: [['', '–'], ['M', 'M'], ['L', 'L'], ['V', 'V']] },
-    en: { M: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], D: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], MO: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], SH: [['', '–'], ['1', '1 first'], ['2', '2 second'], ['3', '3 night']], SE: [['', '–'], ['M', 'M'], ['L', 'L'], ['V', 'V']] }
+    cs: { M: ['Leden', 'Únor', 'Březen', 'Duben', 'Květen', 'Červen', 'Červenec', 'Srpen', 'Září', 'Říjen', 'Listopad', 'Prosinec'], D: ['Po', 'Út', 'St', 'Čt', 'Pá', 'So', 'Ne'], MO: ['led', 'úno', 'bře', 'dub', 'kvě', 'čvn', 'čvc', 'srp', 'zář', 'ří', 'lis', 'pro'], SH: [['', '–'], ['1', '1 první'], ['2', '2 druhá'], ['3', '3 noční']] },
+    en: { M: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], D: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], MO: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], SH: [['', '–'], ['1', '1 first'], ['2', '2 second'], ['3', '3 night']] }
   };
   var TX = {
     'Ставка на час': ['Sazba za hodinu', 'Hourly rate'],
@@ -499,6 +521,9 @@ body:has(#login:not([hidden])){background:linear-gradient(160deg,#fde68a 0%,#fbc
     'Експорт': ['Export', 'Export'],
     'Смени': ['Směny', 'Shifts'],
     'Участък': ['Úsek', 'Section'],
+    'Участъци / Отдели': ['Úseky / Oddělení', 'Sections / Departments'],
+    'Добави отдел (напр. Headlamp housing)...': ['Přidat oddělení (např. Headlamp housing)...', 'Add department (e.g. Headlamp housing)...'],
+    '+ Добави': ['+ Přidat', '+ Add'],
     '1 първа · 2 втора · 3 нощна': ['1 první · 2 druhá · 3 noční', '1 first · 2 second · 3 night'],
     'M Montáže · L Lakovna · V Vstrikovna': ['M montáž · L lakovna · V vstřikovna', 'M assembly · L painting · V injection'],
     'Наем квартира': ['Nájem bytu', 'Flat rent'],
@@ -593,7 +618,8 @@ body:has(#login:not([hidden])){background:linear-gradient(160deg,#fde68a 0%,#fbc
 
   function applyLangArrays() {
     var s = LANG === 'bg' ? BG_ARR : (LOC[LANG] || BG_ARR);
-    MONTHS = s.M; DAYS = s.D; MON = s.MO; SHIFTS = s.SH; SECTIONS = s.SE;
+    MONTHS = s.M; DAYS = s.D; MON = s.MO; SHIFTS = s.SH;
+    syncSectionsList();
   }
 
   function tr(s) {
@@ -1118,7 +1144,61 @@ body:has(#login:not([hidden])){background:linear-gradient(160deg,#fde68a 0%,#fbc
     syncRemote(id);
   }
 
+  function getUserSections() {
+    if (data && Array.isArray(data.sections) && data.sections.length) {
+      return data.sections;
+    }
+    return DEFAULT_SECTIONS.slice();
+  }
+
+  function syncSectionsList() {
+    var list = getUserSections();
+    SECTIONS = [['', '–']].concat(list.map(function (x) { return [x, x]; }));
+  }
+
+  function renderDeptChips() {
+    var box = $('deptChips');
+    if (!box) return;
+    box.innerHTML = '';
+    var list = getUserSections();
+    list.forEach(function (name, idx) {
+      var chip = el('span', 'dchip');
+      chip.appendChild(el('span', '', name));
+      var del = el('button', '', '×');
+      del.type = 'button';
+      del.title = 'Премахни';
+      del.setAttribute('aria-label', 'Премахни ' + name);
+      del.addEventListener('click', function () {
+        var cur = getUserSections().slice();
+        cur.splice(idx, 1);
+        data.sections = cur.length ? cur : ['M Montáže'];
+        syncSectionsList();
+        save();
+        render();
+      });
+      chip.appendChild(del);
+      box.appendChild(chip);
+    });
+  }
+
+  function addNewDepartment() {
+    if (!data) return;
+    var inp = $('newDeptInp');
+    var val = inp.value.trim();
+    if (!val) { inp.focus(); return; }
+    var cur = getUserSections().slice();
+    if (cur.indexOf(val) === -1) {
+      cur.push(val);
+      data.sections = cur;
+      syncSectionsList();
+      save();
+      render();
+    }
+    inp.value = '';
+  }
+
   function loadInputs() {
+    syncSectionsList();
     CUR = data.cur || 'Kč';
     $('curSel').value = CUR;
     rebuildRates();
@@ -1194,7 +1274,12 @@ body:has(#login:not([hidden])){background:linear-gradient(160deg,#fde68a 0%,#fbc
 
   function sel(opts, val) {
     var s = el('select');
-    opts.forEach(function (o) { s.add(new Option(o[1], o[0])); });
+    var hasVal = !val;
+    opts.forEach(function (o) {
+      if (o[0] === val) hasVal = true;
+      s.add(new Option(o[1], o[0]));
+    });
+    if (!hasVal && val) s.add(new Option(val, val));
     s.value = val || '';
     return s;
   }
@@ -1416,7 +1501,21 @@ body:has(#login:not([hidden])){background:linear-gradient(160deg,#fde68a 0%,#fbc
     translateTree(tmp);
     body = tmp.innerHTML;
     var html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">' +
-      '<head><meta charset="UTF-8"><style>th{background:#151f1a;color:#fff;font-weight:bold}td,th{border:1px solid #c8cec5;padding:3px 6px}</style></head><body>' + body + '</body></html>';
+      '<head><meta charset="UTF-8"><style>th{background:#151f1a;color:#fff;font-weight:bold}td,th{border:1px solid #c8cec5;padding:3px 6px}
+/* Потребителски отдели / цехове */
+.dept-box{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r);box-shadow:var(--shadow);padding:12px 14px;margin:0 0 16px}
+.dept-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.dept-head b{font:700 18px/1 var(--cond);color:var(--acc,var(--ink))}
+.dept-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.dchip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--rule);font:600 13px/1.2 var(--sans);color:var(--ink)}
+.dchip button{background:none;border:0;padding:0 2px;color:var(--no);font-weight:700;font-size:15px;line-height:1;cursor:pointer}
+.dchip button:hover{transform:scale(1.15)}
+.dept-add{display:flex;gap:8px;align-items:center}
+.dept-add input{flex:1;height:36px;min-width:0;padding:0 10px;background:var(--paper);border:1px solid var(--rule);border-radius:10px;font-size:14px}
+.dept-add input:focus{outline:none;border-color:var(--acc,var(--ink))}
+.dept-add .btn{height:36px;padding:0 14px;font-size:13px}
+.wk-field select{width:132px}
+</style></head><body>' + body + '</body></html>';
     var a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob(['﻿' + html], { type: 'application/vnd.ms-excel' }));
     a.download = ACCOUNTS[who.id] + '_' + (month ? y + '-' + pad(m + 1) : String(y)) + '.xls';
@@ -1439,6 +1538,7 @@ body:has(#login:not([hidden])){background:linear-gradient(160deg,#fde68a 0%,#fbc
     $('rentPaid').checked = !!rv.paid;
     $('rentAmt').value = rv.amt == null ? '' : rv.amt;
     $('carAmt').value = rv.car == null ? '' : rv.car;
+    renderDeptChips();
     var wrap = $('weeks');
     wrap.innerHTML = '';
     monthWeeks().forEach(function (w, i) {
@@ -1559,6 +1659,10 @@ body:has(#login:not([hidden])){background:linear-gradient(160deg,#fde68a 0%,#fbc
     window.scrollTo(0, 0);
   });
   $('exportBtn').addEventListener('click', exportNow);
+  $('addDeptBtn').addEventListener('click', addNewDepartment);
+  $('newDeptInp').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); addNewDepartment(); }
+  });
   $('editProfile').addEventListener('click', function () { if (who && isAdmin()) openAccForm(accOf(who.id)); });
   $('firmName').addEventListener('click', function () { if (who && isAdmin()) openAccForm(accOf(who.id)); });
   $('accCancel').addEventListener('click', function () { $('accBackdrop').hidden = true; });
