@@ -1501,21 +1501,7 @@ body:has(#login:not([hidden])){background:linear-gradient(160deg,#fde68a 0%,#fbc
     translateTree(tmp);
     body = tmp.innerHTML;
     var html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">' +
-      '<head><meta charset="UTF-8"><style>th{background:#151f1a;color:#fff;font-weight:bold}td,th{border:1px solid #c8cec5;padding:3px 6px}
-/* Потребителски отдели / цехове */
-.dept-box{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r);box-shadow:var(--shadow);padding:12px 14px;margin:0 0 16px}
-.dept-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-.dept-head b{font:700 18px/1 var(--cond);color:var(--acc,var(--ink))}
-.dept-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.dchip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--rule);font:600 13px/1.2 var(--sans);color:var(--ink)}
-.dchip button{background:none;border:0;padding:0 2px;color:var(--no);font-weight:700;font-size:15px;line-height:1;cursor:pointer}
-.dchip button:hover{transform:scale(1.15)}
-.dept-add{display:flex;gap:8px;align-items:center}
-.dept-add input{flex:1;height:36px;min-width:0;padding:0 10px;background:var(--paper);border:1px solid var(--rule);border-radius:10px;font-size:14px}
-.dept-add input:focus{outline:none;border-color:var(--acc,var(--ink))}
-.dept-add .btn{height:36px;padding:0 14px;font-size:13px}
-.wk-field select{width:132px}
-</style></head><body>' + body + '</body></html>';
+      '<head><meta charset="UTF-8"><style>th{background:#151f1a;color:#fff;font-weight:bold}td,th{border:1px solid #c8cec5;padding:3px 6px}</style></head><body>' + body + '</body></html>';
     var a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob(['﻿' + html], { type: 'application/vnd.ms-excel' }));
     a.download = ACCOUNTS[who.id] + '_' + (month ? y + '-' + pad(m + 1) : String(y)) + '.xls';
