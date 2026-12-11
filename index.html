@@ -20,6 +20,7 @@
   --ok:#11803d;
   --no:#c4372a;
   --safety:#f2b705;
+  --ot:#d97706;
   --hatch:repeating-linear-gradient(-45deg,rgba(242,183,5,.30) 0 6px,transparent 6px 12px);
   --sans:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --cond:"Barlow Condensed","Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -37,6 +38,7 @@
     --rule:#2a3530;
     --ok:#43c674;
     --no:#f07461;
+    --ot:#fbbf24;
   }
 }
 html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -46,7 +48,7 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-ins
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--safety);outline-offset:2px}
 
-.wrap{max-width:600px;margin:0 auto;padding:0 14px 48px}
+.wrap{max-width:640px;margin:0 auto;padding:0 14px 48px}
 
 /* login */
 .login{max-width:420px;margin:9vh auto 0;padding:0 14px 80px}
@@ -69,9 +71,10 @@ button,input,select{font:inherit;color:inherit}
 .linkbtn{background:none;border:0;padding:0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:13px}
 .sync{color:var(--muted);font-size:12px}
 .rate{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:12px;color:var(--muted)}
-.prefs{display:flex;gap:16px;align-items:flex-end}
-.rate select{width:100px;height:36px;text-align:right;font:600 22px/1 var(--cond);font-variant-numeric:tabular-nums;border:0;border-bottom:2px solid var(--ink);background:transparent;border-radius:0;padding:0 2px}
-.rate select:focus{outline:none;border-bottom-color:var(--safety)}
+.prefs{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:flex-end}
+.rate select,.rate input{width:92px;height:36px;text-align:right;font:600 21px/1 var(--cond);font-variant-numeric:tabular-nums;border:0;border-bottom:2px solid var(--ink);background:transparent;border-radius:0;padding:0 2px}
+.rate input#otRate{border-bottom-color:var(--ot);color:var(--ot)}
+.rate select:focus,.rate input:focus{outline:none;border-bottom-color:var(--safety)}
 .rate select:disabled{opacity:.65;cursor:not-allowed;border-bottom-style:dotted}
 
 /* month */
@@ -86,6 +89,7 @@ button,input,select{font:inherit;color:inherit}
 .stamp > div + div{border-left:1px solid var(--rule)}
 .stamp span{display:block;color:var(--muted);font-size:13px}
 .stamp b{display:block;font:700 34px/1.05 var(--cond);font-variant-numeric:tabular-nums}
+.stamp small{display:block;margin-top:3px;font-size:12px;font-weight:600;color:var(--ot)}
 
 .legend{display:grid;gap:4px;font-size:13px;color:var(--ink-2);margin:0 2px 18px}
 .legend b{display:inline-block;min-width:74px;font-weight:600;color:var(--ink)}
@@ -96,7 +100,7 @@ button,input,select{font:inherit;color:inherit}
 .wk-ctl{display:flex;flex-wrap:wrap;gap:10px 18px;padding:10px 12px;border-top:1px solid var(--rule);background:var(--paper)}
 .wk-field{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2)}
 .wk-field select{width:118px;height:34px;min-width:0;padding:0 4px;background:var(--sheet);border:1px solid var(--rule);border-radius:3px;font-size:14px}
-.day{display:grid;grid-template-columns:38px 52px minmax(0,1.2fr) minmax(0,.8fr) 64px;gap:8px;align-items:center;padding:8px 12px;border-top:1px solid var(--rule)}
+.day{display:grid;grid-template-columns:38px 50px minmax(0,1fr) minmax(0,.85fr) 54px 54px 68px;gap:6px;align-items:center;padding:8px 12px;border-top:1px solid var(--rule)}
 .day.we{background:rgba(21,31,26,.035)}
 .dname{font:600 17px/1 var(--cond);white-space:nowrap}
 .dname span{font-weight:500;color:var(--muted);margin-left:2px}
@@ -106,6 +110,8 @@ button,input,select{font:inherit;color:inherit}
 .day select,.day input{width:100%;height:36px;min-width:0;padding:0 2px;background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;font-size:15px}
 .day select:focus,.day input:focus{outline:none;border-bottom:2px solid var(--ink)}
 .day input{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.day input.dot{border-bottom:1.5px solid var(--ot);color:var(--ot)}
+.day input.dot::placeholder{color:var(--ot);opacity:.65;font-weight:500}
 
 .adv{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-top:1px solid var(--rule);font-size:14px}
 .adv.on{background:var(--hatch)}
@@ -117,7 +123,7 @@ button,input,select{font:inherit;color:inherit}
 
 .wk-total{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:10px 12px;border-top:2px solid var(--ink);background:var(--paper)}
 .wk-total .lbl{font:600 16px/1 var(--cond);color:var(--ink-2)}
-.wk-total .v{font:700 22px/1 var(--cond);font-variant-numeric:tabular-nums;text-align:right}
+.wk-total .v{font:700 21px/1.2 var(--cond);font-variant-numeric:tabular-nums;text-align:right}
 
 /* month summary */
 .summary{display:grid;gap:14px;margin-top:28px}
@@ -125,6 +131,7 @@ button,input,select{font:inherit;color:inherit}
 .card h3{margin:0;padding:12px 0 10px;font:700 24px/1 var(--cond);border-bottom:2px solid var(--ink)}
 .stat{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:14px;color:var(--ink-2)}
 .stat b{font:600 21px/1 var(--cond);color:var(--ink);font-variant-numeric:tabular-nums}
+.stat.ot-row span,.stat.ot-row b{color:var(--ot)}
 .stat.big{margin:8px -14px 6px;padding:12px 14px;border:0;background:var(--safety);color:#1a1400;font-size:15px;font-weight:600}
 .stat.big b{font:700 32px/1 var(--cond);color:#1a1400}
 .chip{display:inline-block;margin:4px 6px 10px 0;padding:4px 9px;border:1.5px solid var(--no);border-radius:3px;color:var(--no);font:600 16px/1 var(--cond)}
@@ -183,6 +190,7 @@ button,input,select{font:inherit;color:inherit}
 .btn.danger{color:var(--no);border-color:var(--no)}
 .err-txt{color:var(--no);font-size:13px;font-weight:600;margin-top:8px;min-height:1.2em}
 .hint-txt{color:var(--muted);font-size:12px;margin-top:4px}
+
 /* визия: по-меки ъгли, сенки, плавни ефекти */
 :root{--shadow:0 1px 2px rgba(20,30,25,.06),0 10px 26px rgba(20,30,25,.08);--r:16px}
 body{background:radial-gradient(900px 500px at 50% -180px,rgba(255,255,255,.05),transparent 70%),var(--paper)}
@@ -192,7 +200,7 @@ body{background:radial-gradient(900px 500px at 50% -180px,rgba(255,255,255,.05),
 .stamp b{font-size:38px}
 .week,.card,.ytab{border-radius:var(--r);box-shadow:var(--shadow);border-color:transparent}
 .wk-head{background:linear-gradient(90deg,var(--ink),var(--ink-2));padding:11px 16px;letter-spacing:.01em}
-.day{padding:10px 16px}
+.day{padding:10px 14px}
 .day:hover{background:rgba(127,127,127,.05)}
 .mark{border-radius:12px;transition:transform .15s ease,box-shadow .15s ease}
 .mark:hover{transform:scale(1.06)}
@@ -218,6 +226,7 @@ body{background:radial-gradient(900px 500px at 50% -180px,rgba(255,255,255,.05),
 .ytab tbody tr:nth-child(even) td{background:rgba(127,127,127,.04)}
 .ytab tbody tr:hover td{background:rgba(127,127,127,.09)}
 .flags .fl{width:30px;height:20px;border-radius:3px}
+
 /* цветове */
 body:has(#login:not([hidden])){background:linear-gradient(160deg,#fde68a 0%,#fbcfe8 45%,#bfdbfe 100%)}
 .login h1{background:linear-gradient(90deg,#1d4ed8,#db2777 55%,#d97706);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -246,7 +255,6 @@ body:has(#login:not([hidden])){background:linear-gradient(160deg,#fde68a 0%,#fbc
 .card h3{color:var(--acc,var(--ink))}
 .legend b{color:var(--acc,var(--ink))}
 .day.today{border-left-color:var(--acc,var(--safety))}
-.day{grid-template-columns:38px 52px minmax(0,1.1fr) minmax(0,.8fr) 60px 78px}
 .day .dex{width:100%;height:36px;min-width:0;padding:0 4px;background:transparent;border:0;border-bottom:1px dashed var(--acc,var(--safety));border-radius:0;text-align:right;font:600 15px var(--cond);font-variant-numeric:tabular-nums;color:var(--acc,var(--ink))}
 .day .dex:focus{outline:none;border-bottom:2px solid var(--acc,var(--ink))}
 .day .dex::placeholder{color:var(--muted);font-weight:500}
@@ -265,9 +273,11 @@ body:has(#login:not([hidden])){background:linear-gradient(160deg,#fde68a 0%,#fbc
 .wm{font:700 17px/1 var(--cond);color:var(--ink);letter-spacing:.01em}
 .wm sup{font:600 9px var(--sans);vertical-align:super;margin-left:1px}
 .cr{font-size:11px;color:var(--muted);letter-spacing:.05em}
-@media (max-width:480px){
-  .day{grid-template-columns:38px 52px minmax(0,1.2fr) minmax(0,.8fr) 64px}
-  .day .dex{grid-column:3 / span 3}
+
+@media (max-width:540px){
+  .day{grid-template-columns:38px 50px minmax(0,1fr) minmax(0,.85fr) 56px}
+  .day .dot{grid-column:3 / span 2}
+  .day .dex{grid-column:5 / span 1}
 }
 @media (prefers-color-scheme:dark){
   body:has(#login:not([hidden])){background:linear-gradient(160deg,#1e293b,#3b0764 50%,#422006)}
@@ -330,11 +340,14 @@ body:has(#login:not([hidden])){background:linear-gradient(160deg,#fde68a 0%,#fbc
         <select id="dayhours" aria-label="Часове на ден"></select>
       </label>
       <label class="rate">Ставка на час
-      <select id="rate" aria-label="Заплащане на час"></select>
-    </label>
-    <label class="rate">Валута
-      <select id="curSel" aria-label="Валута"><option value="Kč">Kč</option><option value="€">€</option></select>
-    </label>
+        <select id="rate" aria-label="Заплащане на час"></select>
+      </label>
+      <label class="rate" style="color:var(--ot)">Извънр. ставка
+        <input type="number" id="otRate" min="0" step="0.5" inputmode="decimal" placeholder="= ставка" aria-label="Ставка за извънреден труд">
+      </label>
+      <label class="rate">Валута
+        <select id="curSel" aria-label="Валута"><option value="Kč">Kč</option><option value="€">€</option></select>
+      </label>
     </div>
   </header>
 
@@ -505,6 +518,13 @@ body:has(#login:not([hidden])){background:linear-gradient(160deg,#fde68a 0%,#fbc
   };
   var TX = {
     'Ставка на час': ['Sazba za hodinu', 'Hourly rate'],
+    'Извънр. ставка': ['Sazba přesčas', 'OT rate'],
+    'Ставка за извънреден труд': ['Sazba za přesčas', 'Overtime hourly rate'],
+    '= ставка': ['= sazba', '= rate'],
+    'Извънредни часове': ['Přesčasové hodiny', 'Overtime hours'],
+    'Извънреден труд': ['Přesčas', 'Overtime'],
+    'извънр.': ['přesčas', 'OT'],
+    '+ч': ['+h', '+h'],
     'Валута': ['Měna', 'Currency'],
     'Работни часове': ['Pracovní hodiny', 'Work hours'],
     'Изберете акаунт.': ['Vyberte účet.', 'Choose an account.'],
@@ -525,7 +545,6 @@ body:has(#login:not([hidden])){background:linear-gradient(160deg,#fde68a 0%,#fbc
     'Добави отдел (напр. Headlamp housing)...': ['Přidat oddělení (např. Headlamp housing)...', 'Add department (e.g. Headlamp housing)...'],
     '+ Добави': ['+ Přidat', '+ Add'],
     '1 първа · 2 втора · 3 нощна': ['1 první · 2 druhá · 3 noční', '1 first · 2 second · 3 night'],
-    'M Montáže · L Lakovna · V Vstrikovna': ['M montáž · L lakovna · V vstřikovna', 'M assembly · L painting · V injection'],
     'Наем квартира': ['Nájem bytu', 'Flat rent'],
     'Платен е за този месец': ['Zaplaceno za tento měsíc', 'Paid for this month'],
     'Сума (ръчно)': ['Částka (ručně)', 'Amount (manual)'],
@@ -546,18 +565,12 @@ body:has(#login:not([hidden])){background:linear-gradient(160deg,#fde68a 0%,#fbc
     'Готово': ['Hotovo', 'Done'],
     '+ Създай акаунт': ['+ Vytvořit účet', '+ Create account'],
     'Добави фирма': ['Přidat firmu', 'Add company'],
-    'България': ['Bulharsko', 'Bulgaria'],
-    'Чехия': ['Česko', 'Czechia'],
-    'Словакия': ['Slovensko', 'Slovakia'],
-    'Полша': ['Polsko', 'Poland'],
-    'Украйна': ['Ukrajina', 'Ukraine'],
-    'Германия': ['Německo', 'Germany'],
-    'Нидерландия': ['Nizozemsko', 'Netherlands'],
     'Предишен месец': ['Předchozí měsíc', 'Previous month'],
     'Следващ месец': ['Další měsíc', 'Next month'],
     'Заплащане на час': ['Sazba za hodinu', 'Hourly rate'],
     'Смяна': ['Směna', 'Shift'],
     'Часове': ['Hodiny', 'Hours'],
+    'Редовни часове': ['Běžné hodiny', 'Regular hours'],
     'Екстра за деня': ['Příplatek za den', 'Extra for the day'],
     'Работен ден': ['Pracovní den', 'Work day'],
     'Не работя': ['Nepracuji', 'Not working'],
@@ -566,7 +579,6 @@ body:has(#login:not([hidden])){background:linear-gradient(160deg,#fde68a 0%,#fbc
     'Участък за седмицата': ['Úsek za týden', 'Section for the week'],
     'Сума на аванса': ['Částka zálohy', 'Advance amount'],
     'ч': ['h', 'h'],
-    'сума Kč': ['částka Kč', 'amount Kč'],
     'Взех аванс': ['Vzal jsem zálohu', 'Took an advance'],
     'Общо седмица': ['Týden celkem', 'Week total'],
     'Заработка': ['Výdělek', 'Earnings'],
@@ -650,18 +662,19 @@ body:has(#login:not([hidden])){background:linear-gradient(160deg,#fde68a 0%,#fbc
     s.innerHTML = '';
     s.add(new Option('–', ''));
     if (CUR === '€') {
-      for (var i = 50; i <= 100; i++) s.add(new Option((i / 10).toFixed(2) + ' €', String(i / 10)));
+      for (var i = 50; i <= 150; i++) s.add(new Option((i / 10).toFixed(2) + ' €', String(i / 10)));
     } else {
-      for (var k = 150; k <= 190; k += 5) s.add(new Option(k + ' Kč', String(k)));
+      for (var k = 150; k <= 250; k += 5) s.add(new Option(k + ' Kč', String(k)));
     }
     s.value = v;
   }
   function setCur(c) {
     if (!isAdmin()) return;
     CUR = c;
-    if (data && who) { data.cur = c; data.rate = ''; save(); }
+    if (data && who) { data.cur = c; data.rate = ''; data.otRate = ''; save(); }
     rebuildRates();
     $('rate').value = '';
+    $('otRate').value = '';
     $('curSel').value = c;
     refresh();
   }
@@ -1052,10 +1065,15 @@ body:has(#login:not([hidden])){background:linear-gradient(160deg,#fde68a 0%,#fbc
   var peek = function (key) { return data.days[key] || {}; };
   var setSync = function (t) { $('sync').textContent = t; };
 
+  function getEffectiveOtRate() {
+    var ot = num(data && data.otRate);
+    return ot > 0 ? ot : num(data && data.rate);
+  }
+
   (function fillRates() {
     var s = $('rate');
     s.add(new Option('–', ''));
-    for (var k = 150; k <= 190; k += 5) s.add(new Option(k + ' Kč', String(k)));
+    for (var k = 150; k <= 250; k += 5) s.add(new Option(k + ' Kč', String(k)));
   })();
 
   (function fillHours() {
@@ -1074,7 +1092,7 @@ body:has(#login:not([hidden])){background:linear-gradient(160deg,#fde68a 0%,#fbc
     if (okA && okB) return num(a.updated) >= num(b.updated) ? a : b;
     if (okA) return a;
     if (okB) return b;
-    return { rate: '165', dayHours: '8', cur: 'Kč', days: {}, updated: 0 };
+    return { rate: '165', otRate: '', dayHours: '8', cur: 'Kč', days: {}, updated: 0 };
   }
 
   function save() {
@@ -1203,6 +1221,7 @@ body:has(#login:not([hidden])){background:linear-gradient(160deg,#fde68a 0%,#fbc
     $('curSel').value = CUR;
     rebuildRates();
     $('rate').value = String(data.rate == null ? '' : data.rate);
+    $('otRate').value = data.otRate == null ? '' : data.otRate;
     $('dayhours').value = String(data.dayHours == null ? '' : data.dayHours);
     data.dayHours = $('dayhours').value;
     data.rate = $('rate').value;
@@ -1327,15 +1346,24 @@ body:has(#login:not([hidden])){background:linear-gradient(160deg,#fde68a 0%,#fbc
     hi.value = r.h == null ? '' : r.h;
     hi.addEventListener('input', function () { rec(key).h = hi.value; save(); refresh(); });
 
+    var ot = el('input');
+    ot.type = 'number'; ot.min = '0'; ot.max = '24'; ot.step = '0.5'; ot.inputMode = 'decimal';
+    ot.className = 'dot';
+    ot.placeholder = '+ч';
+    ot.title = tr('Извънредни часове');
+    ot.setAttribute('aria-label', 'Извънредни часове');
+    ot.value = r.ot == null ? '' : r.ot;
+    ot.addEventListener('input', function () { rec(key).ot = ot.value; save(); refresh(); });
+
     var ex = el('input');
     ex.type = 'number'; ex.min = '0'; ex.step = '1'; ex.inputMode = 'numeric';
     ex.className = 'dex';
-    ex.placeholder = '+ Kč';
+    ex.placeholder = '+ ' + CUR;
     ex.setAttribute('aria-label', 'Екстра за деня');
     ex.value = r.ex == null ? '' : r.ex;
     ex.addEventListener('input', function () { rec(key).ex = ex.value; save(); refresh(); });
 
-    row.append(mark, name, sh, sc, hi, ex);
+    row.append(mark, name, sh, sc, hi, ot, ex);
     return row;
   }
 
@@ -1357,7 +1385,7 @@ body:has(#login:not([hidden])){background:linear-gradient(160deg,#fde68a 0%,#fbc
 
     var amt = el('input');
     amt.type = 'number'; amt.min = '0'; amt.step = '1'; amt.inputMode = 'numeric';
-    amt.placeholder = 'сума Kč';
+    amt.placeholder = CUR;
     amt.setAttribute('aria-label', 'Сума на аванса');
     amt.value = r.advAmt == null ? '' : r.advAmt;
     amt.addEventListener('input', function () { rec(key).advAmt = amt.value; save(); refresh(); });
@@ -1419,53 +1447,69 @@ body:has(#login:not([hidden])){background:linear-gradient(160deg,#fde68a 0%,#fbc
   }
 
   function monthData(y, m) {
-    var rate = num(data.rate), pre = y + '-' + pad(m + 1) + '-', dim = new Date(y, m + 1, 0).getDate();
-    var md = { h: 0, wd: 0, adv: 0, ex: 0, off: [], rows: [] };
+    var rate = num(data.rate);
+    var otRate = getEffectiveOtRate();
+    var pre = y + '-' + pad(m + 1) + '-', dim = new Date(y, m + 1, 0).getDate();
+    var md = { h: 0, ot: 0, wd: 0, adv: 0, ex: 0, off: [], rows: [] };
     for (var d = 1; d <= dim; d++) {
-      var dt = new Date(y, m, d), r = peek(pre + pad(d)), hrs = r.w === 'no' ? 0 : num(r.h);
+      var dt = new Date(y, m, d), r = peek(pre + pad(d));
+      var hrs = r.w === 'no' ? 0 : num(r.h);
+      var otHrs = r.w === 'no' ? 0 : num(r.ot);
       md.h += hrs;
+      md.ot += otHrs;
       md.adv += num(r.advAmt);
       md.ex += num(r.ex);
       if (r.w === 'yes') md.wd++;
       else if (r.w === 'no' && wd(dt) < 5) md.off.push(dt);
-      md.rows.push({ dt: dt, r: r, hrs: hrs });
+      md.rows.push({ dt: dt, r: r, hrs: hrs, otHrs: otHrs });
     }
     var mr = (data.rent && data.rent[y + '-' + pad(m + 1)]) || {};
     md.rent = num(mr.amt);
     md.car = num(mr.car);
-    md.earn = md.h * rate + md.ex;
+    md.otEarn = md.ot * otRate;
+    md.earn = md.h * rate + md.otEarn + md.ex;
     md.rem = md.earn + md.car - md.adv - md.rent;
     return md;
   }
 
   function yearTable(y, xls) {
-    var T = { h: 0, wd: 0, earn: 0, adv: 0, rent: 0, car: 0, rem: 0 }, rows = '';
+    var T = { h: 0, ot: 0, wd: 0, earn: 0, adv: 0, rent: 0, car: 0, rem: 0 }, rows = '';
     for (var m = 0; m < 12; m++) {
       var md = monthData(y, m);
-      T.h += md.h; T.wd += md.wd; T.earn += md.earn; T.adv += md.adv; T.rent += md.rent; T.car += md.car; T.rem += md.rem;
-      rows += '<tr data-m="' + m + '">' + cell(MONTHS[m], 's', xls) + cell(md.h, 'h', xls) + cell(md.wd, 'n', xls) +
+      T.h += md.h; T.ot += md.ot; T.wd += md.wd; T.earn += md.earn; T.adv += md.adv; T.rent += md.rent; T.car += md.car; T.rem += md.rem;
+      rows += '<tr data-m="' + m + '">' + cell(MONTHS[m], 's', xls) + cell(md.h, 'h', xls) + cell(md.ot, 'h', xls) + cell(md.wd, 'n', xls) +
         cell(md.earn, 'm', xls) + cell(md.adv, 'm', xls) + cell(md.rent, 'm', xls) + cell(md.car, 'm', xls) + cell(md.rem, 'm', xls, ' class="b"') + '</tr>';
     }
-    return '<table class="t"><thead><tr><th>Месец</th><th>Часове</th><th>Работни дни</th><th>Заплата</th><th>Аванси</th><th>Наем</th><th>Екстра за колата</th><th>Остава</th></tr></thead>' +
-      '<tbody>' + rows + '</tbody><tfoot><tr>' + cell('Общо', 's', xls) + cell(T.h, 'h', xls) + cell(T.wd, 'n', xls) +
+    return '<table class="t"><thead><tr><th>Месец</th><th>Часове</th><th>Извънреден труд</th><th>Работни дни</th><th>Заплата</th><th>Аванси</th><th>Наем</th><th>Екстра за колата</th><th>Остава</th></tr></thead>' +
+      '<tbody>' + rows + '</tbody><tfoot><tr>' + cell('Общо', 's', xls) + cell(T.h, 'h', xls) + cell(T.ot, 'h', xls) + cell(T.wd, 'n', xls) +
       cell(T.earn, 'm', xls) + cell(T.adv, 'm', xls) + cell(T.rent, 'm', xls) + cell(T.car, 'm', xls) + cell(T.rem, 'm', xls) + '</tr></tfoot></table>';
   }
 
   function monthTable(y, m, xls) {
-    var md = monthData(y, m), rate = num(data.rate), rows = '';
+    var md = monthData(y, m), rate = num(data.rate), otRate = getEffectiveOtRate(), rows = '';
     md.rows.forEach(function (x) {
       var r = x.r, st = r.w === 'yes' ? 'работен' : r.w === 'no' ? 'не работи' : '';
       var sh = SHIFTS.filter(function (o) { return o[0] === r.s; })[0];
+      var dayPay = x.hrs * rate + x.otHrs * otRate + num(r.ex);
       rows += '<tr>' + cell(pad(x.dt.getDate()) + '.' + pad(m + 1) + '.' + y, 's', xls) + cell(DAYS[wd(x.dt)], 's', xls) +
-        cell(sh ? sh[1] : '', 's', xls) + cell(r.sec || '', 's', xls) + cell(x.hrs, 'h', xls) + cell(x.hrs * rate + num(r.ex), 'm', xls) + cell(num(r.ex), 'm', xls) +
-        cell(num(r.advAmt), 'm', xls) + cell(st, 's', xls) + '</tr>';
+        cell(sh ? sh[1] : '', 's', xls) + cell(r.sec || '', 's', xls) + cell(x.hrs, 'h', xls) + cell(x.otHrs, 'h', xls) +
+        cell(dayPay, 'm', xls) + cell(num(r.ex), 'm', xls) + cell(num(r.advAmt), 'm', xls) + cell(st, 's', xls) + '</tr>';
     });
-    var srows = [['Часове', md.h, 'h'], ['Работни дни', md.wd, 'n'], ['Заплата', md.earn, 'm'], ['Аванси', md.adv, 'm'],
-      ['Наем', md.rent, 'm'], ['Екстра за колата', md.car, 'm'], ['Остава за получаване', md.rem, 'm']].map(function (s) {
+    var srows = [
+      ['Редовни часове', md.h, 'h'],
+      ['Извънредни часове', md.ot, 'h'],
+      ['Извънреден труд', md.otEarn, 'm'],
+      ['Работни дни', md.wd, 'n'],
+      ['Заплата', md.earn, 'm'],
+      ['Аванси', md.adv, 'm'],
+      ['Наем', md.rent, 'm'],
+      ['Екстра за колата', md.car, 'm'],
+      ['Остава за получаване', md.rem, 'm']
+    ].map(function (s) {
       return '<tr>' + cell(s[0], 's', xls) + cell(s[1], s[2], xls) + '</tr>';
     }).join('');
     var off = md.off.map(function (d) { return DAYS[wd(d)] + ' ' + d.getDate(); }).join(', ') || 'няма';
-    return '<table class="t"><thead><tr><th>Дата</th><th>Ден</th><th>Смяна</th><th>Участък</th><th>Часове</th><th>Заплата</th><th>Екстра</th><th>Аванс</th><th>Статус</th></tr></thead>' +
+    return '<table class="t"><thead><tr><th>Дата</th><th>Ден</th><th>Смяна</th><th>Участък</th><th>Часове</th><th>Извънреден труд</th><th>Заплата</th><th>Екстра</th><th>Аванс</th><th>Статус</th></tr></thead>' +
       '<tbody>' + rows + '</tbody></table><br><table class="t"><tbody>' + srows + '</tbody></table>' +
       '<p>' + tr('Неработни дни с ✗ (пон–пет):') + ' ' + esc(off) + '</p>';
   }
@@ -1546,41 +1590,52 @@ body:has(#login:not([hidden])){background:linear-gradient(160deg,#fde68a 0%,#fbc
   function refresh() {
     if (yearMode) { renderYear(); translateTree(document.body); return; }
     var rate = num(data.rate);
+    var otRate = getEffectiveOtRate();
     var weeks = monthWeeks();
     var cards = $('weeks').children;
-    var mh = 0, madv = 0, workDays = 0, off = [], mex = 0;
+    var mh = 0, mot = 0, madv = 0, workDays = 0, off = [], mex = 0;
 
     weeks.forEach(function (w, i) {
-      var h = 0, a = 0, e = 0;
+      var h = 0, ot = 0, a = 0, e = 0;
       w.days.forEach(function (d) {
         var r = peek(ymd(d));
         h += r.w === 'no' ? 0 : num(r.h);
+        ot += r.w === 'no' ? 0 : num(r.ot);
         a += num(r.advAmt);
         e += num(r.ex);
         if (r.w === 'yes') workDays++;
         else if (r.w === 'no' && wd(d) < 5) off.push(d);
       });
       mh += h;
+      mot += ot;
       mex += e;
       madv += a;
       var v = cards[i] && cards[i].querySelector('.wk-total .v');
-      if (v) v.textContent = fmtH(h) + ' · ' + fmtM(h * rate + e) + (a ? ' · ' + tr('аванс') + ' ' + fmtM(a) : '');
+      if (v) {
+        var wkEarn = h * rate + ot * otRate + e;
+        var hrsPart = fmtH(h) + (ot ? ' (+' + fmtH(ot) + ' ' + tr('извънр.') + ')' : '');
+        v.textContent = hrsPart + ' · ' + fmtM(wkEarn) + (a ? ' · ' + tr('аванс') + ' ' + fmtM(a) : '');
+      }
     });
 
-    var earn = mh * rate + mex;
+    var otEarn = mot * otRate;
+    var earn = mh * rate + otEarn + mex;
     var rv = (data.rent && data.rent[rentKey()]) || {};
     var rentSum = num(rv.amt);
     var carSum = num(rv.car);
     $('mtot').innerHTML =
-      '<div><span>Часове</span><b>' + fmtH(mh) + '</b></div>' +
+      '<div><span>Часове</span><b>' + fmtH(mh + mot) + '</b>' +
+        (mot ? '<small>+' + fmtH(mot) + ' ' + tr('извънр.') + ' (' + fmtM(otEarn) + ')</small>' : '') +
+      '</div>' +
       '<div><span>Заработка</span><b>' + fmtM(earn) + '</b></div>';
 
-    var stat = function (label, value, big) {
-      return '<div class="stat' + (big ? ' big' : '') + '"><span>' + label + '</span><b>' + value + '</b></div>';
+    var stat = function (label, value, big, extraCls) {
+      return '<div class="stat' + (big ? ' big' : '') + (extraCls ? ' ' + extraCls : '') + '"><span>' + label + '</span><b>' + value + '</b></div>';
     };
     $('summary').innerHTML =
       '<div class="card"><h3>' + tr('Общо за') + ' ' + MONTHS[view.getMonth()].toLowerCase() + '</h3>' +
-        stat('Часове', fmtH(mh)) +
+        stat('Редовни часове', fmtH(mh)) +
+        (mot ? stat('Извънредни часове', fmtH(mot) + ' (' + fmtM(otEarn) + ')', false, 'ot-row') : '') +
         stat('Работни дни', String(workDays)) +
         stat('Заработка', fmtM(earn)) +
         stat('Аванси', '− ' + fmtM(madv)) +
@@ -1600,11 +1655,13 @@ body:has(#login:not([hidden])){background:linear-gradient(160deg,#fde68a 0%,#fbc
   $('changeMyPass').addEventListener('click', function () { openChangePasswordModal(false); });
   $('prev').addEventListener('click', function () {
     view = yearMode ? new Date(view.getFullYear() - 1, view.getMonth(), 1) : new Date(view.getFullYear(), view.getMonth() - 1, 1);
+    clampView();
     render();
     window.scrollTo(0, 0);
   });
   $('next').addEventListener('click', function () {
     view = yearMode ? new Date(view.getFullYear() + 1, view.getMonth(), 1) : new Date(view.getFullYear(), view.getMonth() + 1, 1);
+    clampView();
     render();
     window.scrollTo(0, 0);
   });
@@ -1636,6 +1693,12 @@ body:has(#login:not([hidden])){background:linear-gradient(160deg,#fde68a 0%,#fbc
   $('rate').addEventListener('change', function () {
     if (!isAdmin()) return;
     data.rate = $('rate').value;
+    save();
+    refresh();
+  });
+  $('otRate').addEventListener('input', function () {
+    if (!data) return;
+    data.otRate = $('otRate').value;
     save();
     refresh();
   });
