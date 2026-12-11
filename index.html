@@ -63,24 +63,35 @@ button,input,select{font:inherit;color:inherit}
 .nm small{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #loginMsg{min-height:1.4em;margin-top:16px;font-size:14px}
 
-/* top bar */
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--sheet);border-bottom:2px solid var(--ink);margin:0 -14px;padding:12px 14px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
-.who{font:700 28px/1 var(--cond)}
-.role-tag{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:var(--safety);color:#1a1400;font:700 11px/1.2 var(--sans);vertical-align:middle;text-transform:uppercase;letter-spacing:.04em}
-.meta{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:baseline;margin-top:6px;font-size:13px}
-.linkbtn{background:none;border:0;padding:0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:13px}
-.sync{color:var(--muted);font-size:12px}
-.rate{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:12px;color:var(--muted)}
-.prefs{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:flex-end}
-.rate select,.rate input{width:92px;height:36px;text-align:right;font:600 21px/1 var(--cond);font-variant-numeric:tabular-nums;border:0;border-bottom:2px solid var(--ink);background:transparent;border-radius:0;padding:0 2px}
+/* top bar — компактна, сгъваема лента */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--sheet);border-bottom:2px solid var(--ink);margin:0 -14px;padding:8px 12px;display:flex;flex-direction:column;gap:6px}
+.top-main{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.top-id{display:flex;align-items:center;gap:7px;min-width:0;flex:1}
+.who{font:700 23px/1 var(--cond);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.role-tag{display:inline-block;padding:2px 6px;border-radius:999px;background:var(--safety);color:#1a1400;font:700 10px/1.1 var(--sans);text-transform:uppercase;letter-spacing:.04em;flex:0 0 auto}
+.flags{display:inline-flex;gap:3px;align-items:center;flex:0 0 auto}
+.firm-inline{font:600 13px/1.1 var(--sans);color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:1px dashed var(--muted);cursor:pointer}
+.top-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.prefs-toggle{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 10px;border-radius:999px;border:1.5px solid var(--acc,var(--ink));background:var(--paper);color:var(--acc,var(--ink));font:700 13px/1 var(--cond);font-variant-numeric:tabular-nums;cursor:pointer;white-space:nowrap}
+.prefs-toggle .arr{font-size:10px;transition:transform .2s ease}
+.top.open .prefs-toggle .arr{transform:rotate(180deg)}
+
+.top-drawer{display:none;flex-direction:column;gap:8px;padding-top:8px;border-top:1px solid var(--rule)}
+.top.open .top-drawer{display:flex}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:12px}
+.linkbtn{background:none;border:0;padding:0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:12px}
+.sync{color:var(--muted);font-size:11px;margin-left:auto}
+.rate{display:flex;flex-direction:column;align-items:flex-start;gap:1px;font-size:11px;color:var(--muted)}
+.prefs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-items:end}
+.rate select,.rate input{width:100%;height:30px;text-align:right;font:600 17px/1 var(--cond);font-variant-numeric:tabular-nums;border:0;border-bottom:2px solid var(--ink);background:transparent;border-radius:0;padding:0 2px}
 .rate input#otRate{border-bottom-color:var(--ot);color:var(--ot)}
 .rate select:focus,.rate input:focus{outline:none;border-bottom-color:var(--safety)}
 .rate select:disabled{opacity:.65;cursor:not-allowed;border-bottom-style:dotted}
 
 /* month */
-.monthbar{display:flex;align-items:center;gap:12px;margin:22px 0 14px}
-.monthbar h2{margin:0;flex:1;font:700 42px/1 var(--cond);letter-spacing:-.005em}
-.monthbar button{width:46px;height:46px;padding:0;display:grid;place-items:center;background:transparent;border:2px solid var(--ink);border-radius:4px;font:600 28px/1 var(--cond);cursor:pointer}
+.monthbar{display:flex;align-items:center;gap:10px;margin:14px 0 10px}
+.monthbar h2{margin:0;flex:1;font:700 32px/1 var(--cond);letter-spacing:-.005em}
+.monthbar button{width:40px;height:40px;padding:0;display:grid;place-items:center;background:transparent;border:2px solid var(--ink);border-radius:4px;font:600 24px/1 var(--cond);cursor:pointer}
 .monthbar button:hover:not(:disabled){background:var(--ink);color:var(--sheet)}
 .monthbar button:disabled{opacity:.3;cursor:default}
 
@@ -146,7 +157,8 @@ button,input,select{font:inherit;color:inherit}
 .btn{height:38px;padding:0 12px;background:var(--sheet);border:1px solid var(--rule);border-radius:4px;font:600 14px/1 var(--sans);cursor:pointer}
 .btn:hover{border-color:var(--ink)}
 .btn.primary{background:var(--safety);border-color:#d49e00;color:#1a1400;font-weight:700}
-.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-4px 0 16px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px}
+.tools .btn,.tools .xsel{height:34px;font-size:13px}
 .xsel{height:38px;padding:0 8px;background:var(--sheet);border:1px solid var(--rule);border-radius:4px;font:600 14px var(--sans)}
 .ytab{overflow-x:auto;background:var(--sheet);border:1px solid var(--rule);border-radius:4px;margin-bottom:16px}
 .ytab table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
@@ -173,7 +185,7 @@ button,input,select{font:inherit;color:inherit}
 .fl{width:26px;height:18px;border:1px solid var(--rule);border-radius:2px;vertical-align:middle;display:inline-block;flex:0 0 auto}
 .czf{display:inline-block;margin-left:10px;vertical-align:middle}
 .czf .fl{width:40px;height:28px;margin:0}
-.flags{display:inline-flex;gap:4px;align-items:center;margin-top:6px}
+.flags .fl{width:22px;height:15px;border-radius:2px}
 .abackdrop{position:fixed;inset:0;background:rgba(10,15,12,.6);z-index:20;display:grid;place-items:center;padding:12px;overflow-y:auto}
 .amodal{width:100%;max-width:420px;background:var(--sheet);border:2px solid var(--ink);border-radius:6px;padding:18px 16px;margin:auto}
 .amodal h3{margin:0 0 6px;font:700 26px/1.1 var(--cond)}
@@ -194,10 +206,9 @@ button,input,select{font:inherit;color:inherit}
 /* визия: по-меки ъгли, сенки, плавни ефекти */
 :root{--shadow:0 1px 2px rgba(20,30,25,.06),0 10px 26px rgba(20,30,25,.08);--r:16px}
 body{background:radial-gradient(900px 500px at 50% -180px,rgba(255,255,255,.05),transparent 70%),var(--paper)}
-.top{backdrop-filter:saturate(1.3) blur(12px);-webkit-backdrop-filter:saturate(1.3) blur(12px);box-shadow:0 6px 20px rgba(20,30,25,.08)}
-.who{font-size:32px}
+.top{backdrop-filter:saturate(1.3) blur(12px);-webkit-backdrop-filter:saturate(1.3) blur(12px);box-shadow:0 4px 14px rgba(20,30,25,.08)}
 .stamp{border-radius:var(--r);box-shadow:var(--shadow);border-left-width:8px}
-.stamp b{font-size:38px}
+.stamp b{font-size:36px}
 .week,.card,.ytab{border-radius:var(--r);box-shadow:var(--shadow);border-color:transparent}
 .wk-head{background:linear-gradient(90deg,var(--ink),var(--ink-2));padding:11px 16px;letter-spacing:.01em}
 .day{padding:10px 14px}
@@ -206,10 +217,10 @@ body{background:radial-gradient(900px 500px at 50% -180px,rgba(255,255,255,.05),
 .mark:hover{transform:scale(1.06)}
 .mark.yes{box-shadow:0 6px 14px rgba(17,128,61,.28)}
 .wk-field select,.xsel,.fl-inp{border-radius:10px}
-.btn{border-radius:999px;padding:0 18px;box-shadow:var(--shadow);transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.btn{border-radius:999px;padding:0 16px;box-shadow:var(--shadow);transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
 .btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(20,30,25,.12)}
 .btn.primary{box-shadow:0 6px 16px rgba(242,183,5,.38)}
-.monthbar button{border-radius:14px;box-shadow:var(--shadow);transition:transform .15s ease,background .15s ease}
+.monthbar button{border-radius:12px;box-shadow:var(--shadow);transition:transform .15s ease,background .15s ease}
 .monthbar button:hover:not(:disabled){transform:translateY(-1px)}
 .monthbar h2{letter-spacing:-.01em}
 .acc button{border-radius:var(--r);box-shadow:var(--shadow);transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
@@ -225,7 +236,6 @@ body{background:radial-gradient(900px 500px at 50% -180px,rgba(255,255,255,.05),
 .abackdrop{backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
 .ytab tbody tr:nth-child(even) td{background:rgba(127,127,127,.04)}
 .ytab tbody tr:hover td{background:rgba(127,127,127,.09)}
-.flags .fl{width:30px;height:20px;border-radius:3px}
 
 /* цветове */
 body:has(#login:not([hidden])){background:linear-gradient(160deg,#fde68a 0%,#fbcfe8 45%,#bfdbfe 100%)}
@@ -238,7 +248,7 @@ body:has(#login:not([hidden])){background:linear-gradient(160deg,#fde68a 0%,#fbc
 .acc > button:nth-child(4n+4) .badge{background:#7c3aed;color:#fff}
 .acc .newacc{background:rgba(255,255,255,.5);border-color:#7c3aed;color:#5b21b6}
 .who{color:var(--acc,var(--ink))}
-.top{border-bottom:3px solid var(--acc,var(--ink))}
+.top{border-bottom:2.5px solid var(--acc,var(--ink))}
 .monthbar h2{color:var(--acc,var(--ink))}
 .monthbar button{border-color:var(--acc,var(--ink));color:var(--acc,var(--ink))}
 .monthbar button:hover:not(:disabled){background:var(--acc,var(--ink));color:#fff;border-color:var(--acc,var(--ink))}
@@ -258,14 +268,13 @@ body:has(#login:not([hidden])){background:linear-gradient(160deg,#fde68a 0%,#fbc
 .day .dex{width:100%;height:36px;min-width:0;padding:0 4px;background:transparent;border:0;border-bottom:1px dashed var(--acc,var(--safety));border-radius:0;text-align:right;font:600 15px var(--cond);font-variant-numeric:tabular-nums;color:var(--acc,var(--ink))}
 .day .dex:focus{outline:none;border-bottom:2px solid var(--acc,var(--ink))}
 .day .dex::placeholder{color:var(--muted);font-weight:500}
-.firm{display:inline-block;font:600 17px var(--sans);color:var(--ink-2);margin-top:6px;padding-bottom:1px;border-bottom:1px dashed var(--muted);cursor:pointer}
-.firm-sub{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.firm-sub{display:block;font-size:11px;color:var(--muted)}
 .langs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
-.langs-top{margin:0 0 0 6px}
+.langs-top{margin:0}
 .lbtn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:999px;border:1px solid var(--rule);background:var(--sheet);color:var(--ink);font:600 13px var(--sans);cursor:pointer;box-shadow:var(--shadow)}
 .lbtn .fl{width:24px;height:16px;margin:0;border-radius:2px}
 .lbtn.on{border-color:var(--acc,var(--ink));box-shadow:0 0 0 2px var(--acc,var(--ink))}
-.lsel{height:32px;padding:0 10px;border-radius:999px;border:1px solid var(--rule);background:var(--sheet);color:var(--ink);font:600 13px var(--sans);cursor:pointer;box-shadow:var(--shadow)}
+.lsel{height:28px;padding:0 8px;border-radius:999px;border:1px solid var(--rule);background:var(--sheet);color:var(--ink);font:600 12px var(--sans);cursor:pointer}
 .credit{position:fixed;right:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));font-size:12px;line-height:1.5;color:var(--ink-2);text-align:right;background:var(--sheet);padding:7px 11px;border-radius:12px;box-shadow:var(--shadow);z-index:6}
 .credit a{color:inherit}
 .brand{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-bottom:4px}
@@ -317,12 +326,37 @@ body:has(#login:not([hidden])){background:linear-gradient(160deg,#fde68a 0%,#fbc
 </section>
 
 <div id="app" class="wrap" hidden>
-  <header class="top">
-    <div>
-      <div><span class="who" id="who"></span><span id="roleBadge" class="role-tag" hidden>Admin</span></div>
-      <div id="whoFlags" class="flags"></div>
-      <div id="firmName" class="firm"></div>
-      <div id="userEmailShow" class="firm-sub"></div>
+  <header class="top" id="topBar">
+    <div class="top-main">
+      <div class="top-id">
+        <span class="who" id="who"></span>
+        <span id="roleBadge" class="role-tag" hidden>Admin</span>
+        <span id="whoFlags" class="flags"></span>
+        <span id="firmName" class="firm-inline"></span>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="prefs-toggle" id="prefsToggle" aria-expanded="false">
+          <span id="prefsSummary">8ч · 165 Kč</span>
+          <span class="arr">▼</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="top-drawer" id="topDrawer">
+      <div class="prefs">
+        <label class="rate">Часове на ден
+          <select id="dayhours" aria-label="Часове на ден"></select>
+        </label>
+        <label class="rate">Ставка на час
+          <select id="rate" aria-label="Заплащане на час"></select>
+        </label>
+        <label class="rate" style="color:var(--ot)">Извънр. ставка
+          <input type="number" id="otRate" min="0" step="0.5" inputmode="decimal" placeholder="= ставка" aria-label="Ставка за извънреден труд">
+        </label>
+        <label class="rate">Валута
+          <select id="curSel" aria-label="Валута"><option value="Kč">Kč</option><option value="€">€</option></select>
+        </label>
+      </div>
       <div class="meta">
         <button type="button" class="linkbtn" id="editProfile">Профил</button>
         <button type="button" class="linkbtn" id="changeMyPass">Смени парола</button>
@@ -334,20 +368,7 @@ body:has(#login:not([hidden])){background:linear-gradient(160deg,#fde68a 0%,#fbc
         </div>
         <span class="sync" id="sync"></span>
       </div>
-    </div>
-    <div class="prefs">
-      <label class="rate">Часове на ден
-        <select id="dayhours" aria-label="Часове на ден"></select>
-      </label>
-      <label class="rate">Ставка на час
-        <select id="rate" aria-label="Заплащане на час"></select>
-      </label>
-      <label class="rate" style="color:var(--ot)">Извънр. ставка
-        <input type="number" id="otRate" min="0" step="0.5" inputmode="decimal" placeholder="= ставка" aria-label="Ставка за извънреден труд">
-      </label>
-      <label class="rate">Валута
-        <select id="curSel" aria-label="Валута"><option value="Kč">Kč</option><option value="€">€</option></select>
-      </label>
+      <div id="userEmailShow" class="firm-sub"></div>
     </div>
   </header>
 
@@ -676,7 +697,18 @@ body:has(#login:not([hidden])){background:linear-gradient(160deg,#fde68a 0%,#fbc
     $('rate').value = '';
     $('otRate').value = '';
     $('curSel').value = c;
+    updatePrefsSummary();
     refresh();
+  }
+
+  function updatePrefsSummary() {
+    var box = $('prefsSummary');
+    if (!box || !data) return;
+    var parts = [];
+    if (data.dayHours) parts.push(String(data.dayHours).replace('.', ',') + tr('ч'));
+    if (data.rate) parts.push(data.rate + ' ' + CUR);
+    if (num(data.otRate) > 0) parts.push('+' + data.otRate);
+    box.textContent = parts.length ? parts.join(' · ') : '⚙';
   }
 
   function markLangBtns() {
@@ -691,7 +723,7 @@ body:has(#login:not([hidden])){background:linear-gradient(160deg,#fde68a 0%,#fbc
     try { localStorage.setItem('worktime_lang', code); } catch (e) {}
     document.documentElement.lang = code;
     applyLangArrays();
-    if (who) render(); else renderAccounts();
+    if (who) { updatePrefsSummary(); render(); } else renderAccounts();
     markLangBtns();
     translateTree(document.body);
   }
@@ -1140,6 +1172,14 @@ body:has(#login:not([hidden])){background:linear-gradient(160deg,#fde68a 0%,#fbc
     $('curSel').disabled = !admin;
   }
 
+  function setTopDrawer(open) {
+    var tb = $('topBar');
+    var tg = $('prefsToggle');
+    if (!tb || !tg) return;
+    tb.classList.toggle('open', !!open);
+    tg.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
   function openAccount(id) {
     who = { id: id };
     data = pickNewer(null, readLocal(id));
@@ -1147,6 +1187,7 @@ body:has(#login:not([hidden])){background:linear-gradient(160deg,#fde68a 0%,#fbc
     var acc = accOf(id);
     loadInputs();
     applyPermissionsUI();
+    setTopDrawer(false);
     $('who').textContent = acc.name;
     $('whoFlags').innerHTML = (acc.flags || []).map(flagSvg).join('');
     $('firmName').textContent = acc.firm || (isAdmin() ? tr('Добави фирма') : '');
@@ -1225,6 +1266,7 @@ body:has(#login:not([hidden])){background:linear-gradient(160deg,#fde68a 0%,#fbc
     $('dayhours').value = String(data.dayHours == null ? '' : data.dayHours);
     data.dayHours = $('dayhours').value;
     data.rate = $('rate').value;
+    updatePrefsSummary();
   }
 
   var unsubDoc = null;
@@ -1651,6 +1693,9 @@ body:has(#login:not([hidden])){background:linear-gradient(160deg,#fde68a 0%,#fbc
     translateTree(document.body);
   }
 
+  $('prefsToggle').addEventListener('click', function () {
+    setTopDrawer(!$('topBar').classList.contains('open'));
+  });
   $('switch').addEventListener('click', showLogin);
   $('changeMyPass').addEventListener('click', function () { openChangePasswordModal(false); });
   $('prev').addEventListener('click', function () {
@@ -1683,6 +1728,7 @@ body:has(#login:not([hidden])){background:linear-gradient(160deg,#fde68a 0%,#fbc
     if (!isAdmin()) return;
     data.dayHours = $('dayhours').value;
     monthWeeks().forEach(function (w) { w.days.forEach(function (d) { fillDefaultHours(ymd(d)); }); });
+    updatePrefsSummary();
     save();
     render();
   });
@@ -1693,12 +1739,14 @@ body:has(#login:not([hidden])){background:linear-gradient(160deg,#fde68a 0%,#fbc
   $('rate').addEventListener('change', function () {
     if (!isAdmin()) return;
     data.rate = $('rate').value;
+    updatePrefsSummary();
     save();
     refresh();
   });
   $('otRate').addEventListener('input', function () {
     if (!data) return;
     data.otRate = $('otRate').value;
+    updatePrefsSummary();
     save();
     refresh();
   });
